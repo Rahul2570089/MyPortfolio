@@ -1,41 +1,84 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
-import '../App.css'
-import photo from '../images/logo.jpg'
+import React, { useState } from 'react';
+import { PROFILE, PLATFORM_LINKS } from '../data/portfolioData';
+import { CloseIcon, MenuIcon, PlatformIcon } from './Icons';
 
+const NAV_ITEMS = [
+  { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#profiles', label: 'Profiles' },
+  { href: '#contact', label: 'Contact' },
+];
 
 const Navbar = () => {
-    return (
-        <nav className="navbar navbar-expand-lg navbar-dark">
-            <div className="container-fluid">
-                <NavLink className="navbar-brand mx-3" to="/">
-                    <img src={photo} alt="" height={40} width={40} style={{borderRadius: '100px'}}/>
-                </NavLink>
-                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
-                </button>
-                <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul className="navbar-nav me-auto mb-2 mb-lg-0 mx-auto">
-                        <li className="nav-item mx-3">
-                            <NavLink className="nav-link" aria-current="page" to="/">About me</NavLink>
-                        </li>
-                        <li className="nav-item mx-3">
-                            <NavLink className="nav-link" to="/education">Education</NavLink>
-                        </li>
-                        <li className="nav-item mx-3">
-                            <NavLink to="/projects" className='nav-link'>Projects</NavLink>
-                        </li>
-                        <li className="nav-item mx-3">
-                            <NavLink to="/achievements" className='nav-link'>Achievements</NavLink>
-                        </li>
-                        <li className="nav-item mx-3">
-                            <NavLink to="/contactme" className='nav-link'>Contact me</NavLink>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    )
-}
+  const [menuOpen, setMenuOpen] = useState(false);
 
-export default Navbar       
+  const quickPlatforms = PLATFORM_LINKS.filter((p) => p.id === 'github' || p.id === 'linkedin');
+
+  return (
+    <header className="site-header">
+      <div className="container nav-inner">
+        <a href="#about" className="brand-link" aria-label={PROFILE.name}>
+          <span className="brand-monogram">{PROFILE.initials}</span>
+          <span className="brand-name">{PROFILE.name}</span>
+        </a>
+
+        <nav className="nav-links" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} className="nav-link-item">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          {quickPlatforms.map((platform) => (
+            <a
+              key={platform.id}
+              href={platform.url}
+              target="_blank"
+              rel="noreferrer"
+              className="icon-btn"
+              aria-label={platform.name}
+              title={platform.name}
+            >
+              <PlatformIcon id={platform.id} size={18} />
+            </a>
+          ))}
+          <a href="#contact" className="btn-nav-cta">
+            Let&apos;s Talk
+          </a>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div className="mobile-drawer">
+          <div className="container mobile-drawer-inner">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="mobile-nav-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Navbar;

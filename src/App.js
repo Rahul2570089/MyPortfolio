@@ -1,29 +1,27 @@
+import React from 'react';
 import './App.css';
-import Navbar from './components/Navbar'
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes
-} from "react-router-dom"
-import Aboutme from './components/Aboutme';
-import Education from './components/education';
-import  Projects  from './components/projects';
-import Achievements from './components/achievements';
-import Contactme from './components/contactme';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import ExperienceSection from './components/ExperienceSection';
+import SkillsSection from './components/SkillsSection';
+import ProjectsSection from './components/ProjectsSection';
+import CodingProfilesSection from './components/CodingProfilesSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="App">
-      <Router>
-        <Navbar></Navbar>
-        <Routes>
-          <Route exact path='/' element={<Aboutme></Aboutme>}/>
-          <Route exact path='/Education' element={<Education></Education>}/>
-          <Route exact path='/Projects' element={<Projects></Projects>}/>
-          <Route exact path='/Achievements' element={<Achievements></Achievements>}/>
-          <Route exact path='/Contactme' element={<Contactme></Contactme>}/>
-        </Routes>
-      </Router>
+    <div className="portfolio-app">
+      <Navbar />
+      <main>
+        <Hero />
+        <ExperienceSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <CodingProfilesSection />
+        <ContactSection />
+      </main>
+      <Footer />
     </div>
   );
 }
